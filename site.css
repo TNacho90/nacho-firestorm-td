@@ -1,0 +1,315 @@
+@font-face{font-family:Philosopher;font-weight:700;src:url(schrift/philosopher-latin-ext-700-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";font-weight:400;src:url(schrift/alegreya-sans-latin-ext-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-style:italic;src:url(schrift/alegreya-sans-latin-ext-400-italic.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";font-weight:500;src:url(schrift/alegreya-sans-latin-ext-500-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya Sans";font-weight:700;src:url(schrift/alegreya-sans-latin-ext-700-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Philosopher;font-weight:700;src:url(schrift/philosopher-cyrillic-700-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Alegreya Sans";font-weight:400;src:url(schrift/alegreya-sans-cyrillic-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-style:italic;src:url(schrift/alegreya-sans-cyrillic-400-italic.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Alegreya Sans";font-weight:500;src:url(schrift/alegreya-sans-cyrillic-500-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Alegreya Sans";font-weight:700;src:url(schrift/alegreya-sans-cyrillic-700-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Philosopher;font-weight:700;src:url(schrift/philosopher-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:400;src:url(schrift/alegreya-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-style:italic;src:url(schrift/alegreya-sans-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:500;src:url(schrift/alegreya-sans-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:700;src:url(schrift/alegreya-sans-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--nacht:#0a1016;--stein:#121b24;--stein2:#1a2631;--linie:#2b3a47;--bronze:#8d6238;--gold:#ecbd66;--glut:#ff8038;--frost:#86cbf3;--schrift:#ebe5d9;--leise:#a7b1b8;--rand:clamp(16px,4vw,48px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nacht);color:var(--schrift);font:400 1.125rem/1.5 "Alegreya Sans",system-ui,sans-serif}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Philosopher,Georgia,serif;font-weight:700;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.6rem)}h2{font-size:clamp(1.55rem,3.6vw,2.2rem);color:var(--gold)}h3{font-size:1.25rem}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--gold);text-underline-offset:.18em}a:hover{color:#ffd993}
+:focus-visible{outline:3px solid var(--frost);outline-offset:2px;border-radius:3px}
+.innen{max-width:1280px;margin-inline:auto;padding-inline:var(--rand)}
+.weg{position:absolute;left:-999px}.weg:focus{left:8px;top:8px;background:var(--gold);color:#000;padding:8px 14px;z-index:30}
+/* ---------- Grundton ---------- */
+html{scrollbar-color:#3a4a58 #0a1016}
+@view-transition{navigation:auto}
+body{background:radial-gradient(1100px 520px at 50% -180px,#182631,transparent 70%) no-repeat,var(--nacht);min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;width:100%}
+::selection{background:#7a4a1c;color:#fff}
+.auge{display:block;font:700 .92rem/1 "Alegreya Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c4935a;margin-bottom:12px}
+main>section>h2,.block>h2,#helden h2,#waren h2{display:flex;align-items:center;gap:18px}
+main>section>h2::after,.block>h2::after,#helden h2::after,#waren h2::after{content:"";flex:1;height:1px;min-width:24px;background:linear-gradient(90deg,var(--bronze),transparent)}
+h2 small{font:500 1.02rem/1 "Alegreya Sans",sans-serif;color:var(--leise);white-space:nowrap}
+h2 img{width:44px;height:44px;flex:none}
+/* ---------- Kopf ---------- */
+.kopf{position:sticky;top:0;z-index:20;background:#0a1016f0;backdrop-filter:blur(8px);border-bottom:1px solid var(--bronze)}
+.kopf .innen{display:flex;align-items:center;gap:10px;min-height:60px}
+.marke{display:flex;align-items:center;gap:10px;font:700 1.22rem/1 Philosopher,serif;color:var(--gold);text-decoration:none;white-space:nowrap;margin-right:auto}
+.marke img{width:34px;height:34px;border-radius:5px;border:1px solid var(--bronze)}
+.kopf nav{display:flex;gap:1px;align-items:center}
+.kopf nav a{color:var(--schrift);text-decoration:none;padding:9px 9px;border-radius:4px;font-weight:500;font-size:1.03rem;white-space:nowrap;transition:background .15s,color .15s}
+.kopf nav a:hover{background:var(--stein2);color:#fff}.kopf nav a[aria-current]{color:var(--gold);box-shadow:inset 0 -2px var(--glut)}
+.kopf nav a.dl{margin-left:8px;padding:8px 14px;color:#1a1206;background:linear-gradient(#f3cb7d,#d9a047);font-weight:700;box-shadow:none}
+.kopf nav a.dl:hover{background:linear-gradient(#ffdc98,#e6b25c);color:#1a1206}
+.lupe,.menue{background:none;border:1px solid var(--linie);color:var(--schrift);border-radius:4px;min-width:42px;min-height:42px;cursor:pointer;display:grid;place-items:center;font:500 1.05rem "Alegreya Sans",sans-serif}
+.lupe:hover,.menue:hover{border-color:var(--gold)}.lupe svg{width:20px;height:20px}
+.menue{display:none;padding:0 14px;border-color:var(--bronze)}
+@media(max-width:1250px){.menue{display:grid}.kopf nav{display:none;position:absolute;inset:100% 0 auto;background:var(--stein);border-bottom:1px solid var(--bronze);padding:8px var(--rand) 16px;grid-template-columns:1fr 1fr;gap:2px 10px;box-shadow:0 24px 40px #000a}.kopf nav.offen{display:grid}.kopf nav a{padding:12px 10px}.kopf nav a.dl{margin:8px 0 0;grid-column:1/-1;text-align:center}}
+.krume{color:var(--leise);margin:0 0 18px;font-size:1.03rem}.krume a{color:var(--leise);text-decoration:none}.krume a:hover{color:var(--gold)}.krume span{margin:0 6px;color:var(--bronze)}
+main{padding-block:clamp(28px,5vw,56px) 84px}main>section+section,.block{margin-top:clamp(44px,6vw,76px)}
+.titel{margin-bottom:28px}.titel p{color:var(--leise);font-size:1.2rem;margin-top:12px}
+section>h2{margin-bottom:8px}section>h2+p{color:var(--leise)}
+/* ---------- Knöpfe ---------- */
+.haupt-knopf,.neben-knopf{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:5px;font:700 1.12rem/1 "Alegreya Sans",sans-serif;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+.haupt-knopf{color:#1a1206;background:linear-gradient(#f3cb7d,#d9a047);box-shadow:inset 0 1px #fff5,0 8px 22px -10px #e0a84c}
+.haupt-knopf:hover{color:#1a1206;transform:translateY(-2px);box-shadow:inset 0 1px #fff6,0 12px 26px -10px #e0a84c}
+.haupt-knopf small{font-weight:500;opacity:.8}
+.neben-knopf{color:var(--schrift);border:1px solid var(--bronze)}.neben-knopf:hover{border-color:var(--gold);color:#fff}
+.knopfreihe{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+/* ---------- Startseite ---------- */
+.start{display:grid;gap:26px 56px;align-items:center;grid-template-columns:1fr;padding-top:clamp(18px,4vw,44px)}
+.start img{width:100%;height:auto;border:1px solid var(--bronze);border-radius:6px;filter:saturate(.72) brightness(.82);box-shadow:var(--schatten,0 18px 40px -18px #000)}
+@media(min-width:900px){.start{grid-template-columns:1.45fr 1fr}}
+.start p{font-size:1.28rem;margin:14px 0 0}
+.zahlen{display:flex;flex-wrap:wrap;justify-content:center;margin-top:clamp(34px,5vw,56px);border-block:1px solid var(--linie);background:linear-gradient(90deg,transparent,#121b2480,transparent)}
+.zahlen a{flex:1 1 120px;display:block;padding:18px 8px;text-align:center;text-decoration:none;color:var(--leise);transition:color .15s}.zahlen a:hover{color:var(--schrift)}
+.zahlen b{display:block;font:700 clamp(1.9rem,4vw,2.6rem)/1 Philosopher,serif;color:var(--gold);font-variant-numeric:lining-nums}
+.tore{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
+@media(min-width:900px){.tore{grid-template-columns:repeat(3,1fr)}}
+.tor{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:1/1.02;padding:16px;color:var(--schrift);text-decoration:none;background:radial-gradient(ellipse 30% 4.5% at 50% 73%,#000a,transparent),radial-gradient(75% 60% at 50% 40%,var(--schein,#35495a),transparent),var(--stein);border:1px solid var(--linie);border-radius:6px;overflow:hidden;isolation:isolate;transition:transform .18s,border-color .18s,box-shadow .18s}
+.tor img{position:absolute;inset:4% 10% 25%;width:80%;height:71%;object-fit:contain;z-index:-1;transition:transform .3s}
+.tor:hover{border-color:var(--gold);color:var(--schrift);transform:translateY(-3px);box-shadow:0 18px 34px -18px #000}.tor:hover img{transform:scale(1.05)}
+.tor b{font:700 1.45rem/1.1 Philosopher,serif;color:var(--gold)}.tor span{color:var(--leise);line-height:1.25}
+.tor b::after{content:" ›";opacity:0;transition:opacity .18s}.tor:hover b::after{opacity:1}
+@media(max-width:620px){.tore{grid-template-columns:1fr 1fr;gap:10px}.tor{aspect-ratio:auto;justify-content:flex-start;background:radial-gradient(75% 50% at 50% 34%,var(--schein,#35495a),transparent),var(--stein);padding:12px}.tor img{position:static;width:100%;height:auto;margin:0 0 6px}}
+.zufall .figur:nth-child(n+7){display:none}@media(max-width:480px){.zufall .figur:nth-child(n+5){display:none}}
+.neues{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:18px}
+.neues article{background:var(--stein);border:1px solid var(--linie);border-top:2px solid var(--bronze);border-radius:5px;padding:16px 18px}.neues article:first-child{border-top-color:var(--glut)}
+.neues h3{margin-bottom:6px}.neues p{margin:0;color:var(--leise);line-height:1.4}
+.schritte{counter-reset:s;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin:20px 0 0;padding:0;list-style:none}
+.schritte li{counter-increment:s;position:relative;background:var(--stein);border:1px solid var(--linie);border-radius:6px;padding:18px 18px 18px 66px;min-height:84px}
+.schritte li::before{content:counter(s);position:absolute;left:16px;top:16px;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--bronze);border-radius:50%;font:700 1.2rem Philosopher,serif;color:var(--gold)}
+.schritte b{display:block;font:700 1.15rem/1.2 Philosopher,serif;margin-bottom:4px}.schritte code,.pfad{font:500 .98rem ui-monospace,Consolas,monospace;color:#ffe2ab;background:#2a1f14;border-radius:3px;padding:1px 6px;overflow-wrap:anywhere}
+.ladekarte{display:grid;gap:22px 40px;grid-template-columns:1fr;align-items:center;background:linear-gradient(135deg,#1b2733,var(--stein));border:1px solid var(--bronze);border-radius:8px;padding:clamp(20px,4vw,36px)}
+@media(min-width:800px){.ladekarte{grid-template-columns:200px 1fr}}.ladekarte img{width:200px;border-radius:6px;border:1px solid var(--bronze)}.ladekarte h2{color:var(--schrift)}.ladekarte dl{display:flex;flex-wrap:wrap;gap:6px 26px;margin:12px 0 0}.ladekarte dt{color:var(--leise);display:inline}.ladekarte dd{display:inline;margin:0 0 0 6px;font-weight:700}
+/* ---------- Filter und Raster ---------- */
+.filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 20px}
+.filter input,.suchfenster input{flex:1 1 220px;min-width:0;max-width:340px;font:inherit;color:inherit;background:var(--stein);border:1px solid var(--linie);border-radius:4px;padding:9px 13px}.filter input::placeholder,.suchfenster input::placeholder{color:var(--leise)}
+.filter input:focus,.suchfenster input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px #ecbd6633}
+.umbruch{flex-basis:100%;height:0}
+.knopf{display:inline-flex;align-items:center;gap:7px;font:500 1.03rem/1 "Alegreya Sans",sans-serif;color:var(--schrift);background:var(--stein);border:1px solid var(--linie);border-radius:4px;padding:0 13px;min-height:42px;cursor:pointer;text-decoration:none;transition:border-color .15s,background .15s}
+.knopf img{width:26px;height:26px}.knopf:hover{border-color:var(--gold);color:var(--schrift)}.knopf[aria-pressed=true]{background:#3a2a19;border-color:var(--gold);color:#ffe2ab}
+.knopf small{color:var(--leise);font-size:.95rem}.punkt{width:10px;height:10px;border-radius:50%;background:var(--selten,#cfd3d6);flex:none}
+.anzahl{color:var(--leise);margin:0 0 14px}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}@media(max-width:480px){.raster{grid-template-columns:1fr 1fr;gap:10px}}
+.figur{display:flex;flex-direction:column;color:inherit;text-decoration:none;background:var(--stein);border:1px solid var(--linie);border-radius:6px;overflow:hidden;text-align:left;padding:0;font:inherit;transition:transform .18s,border-color .18s,box-shadow .18s}
+a.figur:hover,button.figur:hover{border-color:var(--gold);color:inherit;transform:translateY(-3px);box-shadow:0 16px 30px -18px #000}button.figur{cursor:pointer}
+a.figur img,button.figur img{transition:transform .3s}a.figur:hover img,button.figur:hover img{transform:scale(1.05)}
+.sockel{display:block;aspect-ratio:1;padding:7%;background:radial-gradient(ellipse 32% 5% at 50% 89.5%,#000b,transparent),radial-gradient(70% 62% at 50% 46%,var(--schein,#34485a),transparent 100%)}
+.sockel:has(.nur-icon){background:radial-gradient(70% 62% at 50% 50%,var(--schein,#34485a),transparent 100%)}
+.sockel img{width:100%;height:100%;object-fit:contain}.sockel img.nur-icon{padding:24%;border-radius:8px}
+.figur .text{display:block;padding:10px 13px 13px;border-top:1px solid var(--linie);flex:1}.figur b{display:block;font:700 1.15rem/1.15 Philosopher,serif;overflow-wrap:anywhere}.figur small{display:block;color:var(--leise);font-size:1rem;line-height:1.3}
+.STR{--schein:#5c2f2b}.AGI{--schein:#2f5238}.INT{--schein:#2c4470}.t-STR{color:#ff8f7d}.t-AGI{color:#84db8f}.t-INT{color:#8fb8ff}
+#helden,#waren{display:grid;gap:48px}#helden .raster,#waren .waren{margin-top:16px}
+/* ---------- Heldenseite ---------- */
+.held{display:grid;gap:30px;grid-template-columns:1fr}@media(min-width:900px){.held{grid-template-columns:minmax(0,.95fr) minmax(0,1fr)}}
+.held>.sockel{border:1px solid var(--bronze);border-radius:6px;align-self:start;box-shadow:inset 0 0 80px #0006;position:relative}
+.held>.sockel .wappen{position:absolute;left:14px;top:14px;width:54px;height:54px;opacity:.9}
+.namen{display:flex;gap:18px;align-items:center;margin-bottom:18px}.namen img{width:104px;height:104px;border-radius:6px;border:2px solid var(--bronze);flex:none;box-shadow:0 8px 20px -10px #000}.namen p{margin:6px 0 0;color:var(--leise);font-size:1.15rem}
+.attribute{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}.attribute div{background:var(--stein);border:1px solid var(--linie);border-radius:5px;padding:10px 12px}.attribute .haupt{border-color:currentColor;background:linear-gradient(#ffffff0a,transparent),var(--stein)}.attribute b{display:block;font:700 1.7rem/1 Philosopher,serif;margin:3px 0}.attribute small{display:block;color:var(--leise);font-size:.98rem;line-height:1.3}
+table.stufen{width:100%;min-width:0}table.stufen th,table.stufen td{padding:7px 0 7px 14px;white-space:normal}table.stufen td:first-child,table.stufen th:first-child{padding-left:0;color:var(--leise)}table.stufen td{font-weight:500}table.stufen td.breit{text-align:right}
+.hinweis{color:var(--leise);font-size:1.03rem;margin-top:12px}
+dl.werte{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0}dl.werte dt{color:var(--leise);padding:6px 14px 6px 0;border-bottom:1px solid var(--linie)}dl.werte dd{margin:0;padding:6px 0;border-bottom:1px solid var(--linie);text-align:right;font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+.zauberliste{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:18px}
+.zauber{display:grid;grid-template-columns:64px 1fr;gap:6px 16px;background:var(--stein);border:1px solid var(--linie);border-radius:6px;padding:16px;align-content:start}.zauber>img{width:64px;height:64px;border-radius:5px;border:1px solid #0008;box-shadow:0 0 0 1px var(--bronze)}.zauber h3{align-self:center}.zauber h3 small{display:block;font:400 1rem/1.3 "Alegreya Sans",sans-serif;color:var(--leise);margin-top:3px}.zauber .was{grid-column:1/-1;margin-top:4px}.was p{margin-bottom:.5em}.was p:last-child{margin-bottom:0}.was ol{margin:0;padding:0;list-style:none}.was li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:4px 0;border-top:1px solid var(--linie)}.was li span{color:var(--gold)}
+.zauber.ulti{border-color:var(--bronze);background:linear-gradient(#ecbd660d,transparent 60%),var(--stein)}.marke-klein{display:inline-block;font:700 .8rem/1 "Alegreya Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#1a1206;background:var(--gold);border-radius:3px;padding:3px 6px;margin-left:8px;vertical-align:middle}.marke-klein.passiv{color:var(--frost);background:none;box-shadow:inset 0 0 0 1px var(--frost)}.zauber.passiv h3 small{color:var(--frost)}
+.blaettern{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:44px;border-top:1px solid var(--linie);padding-top:20px}.blaettern a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--schrift)}.blaettern a:hover{color:var(--gold)}.blaettern a:last-child{justify-content:flex-end;text-align:right}.blaettern img{width:56px;height:56px;object-fit:contain}.blaettern small{display:block;color:var(--leise)}
+@media(max-width:560px){.blaettern img{display:none}}
+/* ---------- Türme ---------- */
+.linie{display:grid;gap:26px;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));margin:12px 0 0}
+.linienkopf{margin:38px 0 0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.linienkopf small{font:400 1.03rem "Alegreya Sans",sans-serif;color:var(--leise)}
+.stufe{position:relative;display:flex;flex-direction:column;background:var(--stein);border:1px solid var(--linie);border-radius:6px}
+.stufe .sockel{aspect-ratio:1.15;border-radius:6px 6px 0 0}.stufe .text{padding:12px 14px 14px;border-top:1px solid var(--linie);flex:1}
+.stufe h4{display:flex;align-items:center;gap:10px;font:700 1.18rem/1.15 Philosopher,serif;margin:0 0 8px;overflow-wrap:anywhere}.stufe h4 img{width:38px;height:38px;border-radius:4px;flex:none;box-shadow:0 0 0 1px var(--bronze)}
+.stufe dl.werte dt{padding:3px 8px 3px 0}.stufe dl.werte dd{padding:3px 0}.stufe dd.stark{color:var(--gold);font-weight:700}.stufe p{margin:10px 0 0;font-size:1.03rem;line-height:1.35;color:var(--leise)}.holz{color:#8fd07f}
+.stufe+.stufe::before{content:"›";position:absolute;left:-23px;top:calc(50% - 60px);width:20px;height:20px;display:grid;place-items:center;font:700 1.5rem/1 Philosopher,serif;color:var(--bronze)}
+.marken{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}.marken span{font:500 .93rem/1 "Alegreya Sans",sans-serif;border:1px solid var(--linie);border-radius:99px;padding:4px 9px;color:var(--leise);white-space:nowrap}.marken .luft{color:var(--frost);border-color:#31556b}.marken .el{color:var(--schrift);border-color:var(--schein)}
+.springen{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+.Fire{--schein:#6d3216}.Frost{--schein:#1f5474}.Nature{--schein:#2f5a27}.Shadow{--schein:#4a2d6b}.Arcane{--schein:#5a2f66}
+@media(max-width:1000px){.linie{grid-template-columns:1fr 1fr;gap:12px}.stufe+.stufe::before{display:none}}
+@media(max-width:620px){.linie{grid-template-columns:1fr;gap:22px}.stufe{display:grid;grid-template-columns:34% minmax(0,1fr)}.stufe .sockel{aspect-ratio:auto;border-radius:6px 0 0 6px}.stufe .text{border-top:0;border-left:1px solid var(--linie);padding:10px 12px 12px}.stufe+.stufe::before{display:grid;left:calc(17% - 10px);top:-22px;transform:rotate(90deg)}}
+table.vergleich td:first-child a{display:inline-flex;align-items:center;gap:10px;color:var(--schrift);text-decoration:none}table.vergleich td:first-child a:hover{color:var(--gold)}table.vergleich img{width:30px;height:30px;border-radius:3px}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}th button::after{content:" ↕";opacity:.45}th[aria-sort=ascending] button::after{content:" ↑";opacity:1;color:var(--gold)}th[aria-sort=descending] button::after{content:" ↓";opacity:1;color:var(--gold)}th button:hover{color:var(--gold)}
+/* ---------- Gegner ---------- */
+.schwer{position:sticky;top:61px;z-index:5;background:var(--nacht,#0a1016);margin-inline:calc(-1*var(--rand));padding:10px var(--rand);margin-bottom:6px;border-bottom:1px solid var(--linie)}
+.schwer label{display:inline-flex;align-items:center;gap:8px;color:var(--leise);margin-left:8px}.schwer select{font:500 1.03rem "Alegreya Sans",sans-serif;color:var(--schrift);background:var(--stein);border:1px solid var(--linie);border-radius:4px;min-height:42px;padding:0 10px}
+#spielerinfo{color:var(--leise);margin:10px 0 0;min-height:1.5em}
+.sprung{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin:0 0 22px;max-width:760px}.sprung a{display:grid;place-items:center;min-height:40px;border:1px solid var(--linie);border-radius:4px;background:var(--stein);color:var(--schrift);text-decoration:none;font:700 1.05rem Philosopher,serif;transition:border-color .15s}.sprung a:hover{border-color:var(--gold)}.sprung a.luft{color:var(--frost);border-color:#31556b}.sprung a.boss{color:#1a1206;background:linear-gradient(#ff9d5c,#e46a25);border-color:#e46a25}
+.legende{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--leise);margin:0 0 26px;font-size:1.03rem}.legende i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--linie);background:var(--stein)}.legende .luft{border-color:var(--frost)}.legende .boss{background:#e46a25;border-color:#e46a25}
+.welle{display:grid;grid-template-columns:84px repeat(2,minmax(0,1fr));gap:10px;border-top:1px solid var(--linie);padding:16px 0}.welle.boss{border-top-color:var(--glut)}
+.nr{font:700 2.5rem/1 Philosopher,serif;color:var(--gold)}.nr small{display:block;font:500 .98rem/1.25 "Alegreya Sans",sans-serif;color:var(--leise);margin-top:6px;hyphens:auto;overflow-wrap:anywhere}.nr small.wichtig{color:var(--glut)}.nr small.luft{color:var(--frost)}
+.gegner{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;background:var(--stein);border:1px solid var(--linie);border-radius:6px;overflow:hidden}.gegner.breit{grid-column:2/-1}.gegner .sockel{aspect-ratio:auto;min-height:132px;padding:8px}.gegner .text{padding:10px 14px 12px 0}
+.gegner h3{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.gegner h3 img{width:30px;height:30px;border-radius:3px;box-shadow:0 0 0 1px var(--bronze)}.gegner h3 small{font:400 1rem "Alegreya Sans",sans-serif;color:var(--leise)}.gegner .zusatz{margin:4px 0 4px;color:var(--gold);font-size:1.02rem;line-height:1.3}
+.gegner dl{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:2px 16px}.gegner dl div{display:flex;gap:5px}.gegner dt{color:var(--leise)}.gegner dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
+.gegner.chef{grid-template-columns:minmax(180px,300px) minmax(0,1fr);border-color:var(--bronze);background:linear-gradient(100deg,#2a1a12,var(--stein) 55%)}.gegner.chef .sockel{min-height:260px}.gegner.chef .text{padding:20px 22px 20px 4px;align-self:center}.gegner.chef h3{font-size:1.7rem}.gegner.chef dl{gap:6px 24px;font-size:1.1rem;margin-top:10px}.gegner.chef p{margin:12px 0 0;max-width:60ch}
+@media(max-width:860px){.welle{grid-template-columns:1fr}.nr{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}.nr small{margin:0}.gegner.breit{grid-column:auto}.gegner{grid-template-columns:104px minmax(0,1fr)}.gegner.chef{grid-template-columns:1fr;background:linear-gradient(#2a1a12,var(--stein) 60%)}.gegner.chef .sockel{min-height:0;aspect-ratio:1.5}.gegner.chef .text{padding:0 16px 18px}}
+[data-stufe=leicht] :is(.n,.s),[data-stufe=normal] :is(.l,.s),[data-stufe=schwer] :is(.l,.n){display:none}
+/* ---------- Waren ---------- */
+.waren{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}.ware{display:grid;grid-template-columns:64px 1fr 64px;gap:4px 14px;background:var(--stein);border:1px solid var(--linie);border-left:3px solid var(--selten,#cfd3d6);border-radius:5px;padding:14px;align-content:start;transition:border-color .15s}.ware:hover{border-color:var(--selten,#cfd3d6)}.ware>img{width:64px;height:64px;border-radius:4px}.ware>img.boden{object-fit:contain}.ware h3{font-size:1.15rem}.ware .preis{color:var(--gold);font-weight:700}.ware .art{display:block;color:var(--selten,#cfd3d6);font-size:.95rem}.ware ul{grid-column:1/-1;margin:6px 0 0;padding:0;list-style:none;line-height:1.35}.ware details{grid-column:1/-1;margin-top:6px}.ware summary{cursor:pointer;color:var(--gold);min-height:32px}.ware details div{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--linie)}.ware details img{width:44px;height:44px}.ware details ul{margin:0}
+.UNCOMMON{--selten:#66ff66}.RARE{--selten:#66aaff}.EPIC{--selten:#cc66ff}.LEGENDARY{--selten:#ff9900}
+/* ---------- Text und Tabellen ---------- */
+.spalten{display:grid;gap:22px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:18px}.spalten h3{margin-bottom:6px}.spalten p:last-child{margin:0}
+.mitbild{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start}.mitbild img{width:64px;border-radius:5px}
+.bildkarten{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:18px}.bildkarten.klein{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.bildkarte{background:var(--stein);border:1px solid var(--bronze);border-radius:6px;overflow:hidden}.bildkarte img{width:100%}.bildkarte>div{padding:14px 16px 16px}.bildkarte ul{margin:6px 0 0;padding-left:1.1em}
+.rollen{overflow-x:auto;margin-top:16px}table{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 14px;border-bottom:1px solid var(--linie);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{color:var(--leise);font-weight:500;border-bottom-color:var(--bronze)}td.gut{color:#8fe08a;font-weight:700}td.schlecht{color:#ff9384}tbody tr:hover{background:#ffffff06}
+.tipps{margin:18px 0 0;padding:0;list-style:none;counter-reset:t;display:grid;gap:10px;max-width:860px}.tipps li{counter-increment:t;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;border-top:1px solid var(--linie);padding-top:12px}.tipps li::before{content:counter(t);font:700 1.6rem/1 Philosopher,serif;color:var(--gold);text-align:center}
+.befehl{display:grid;grid-template-columns:minmax(150px,auto) 1fr 64px;gap:6px 22px;align-items:center;border-top:1px solid var(--linie);padding:13px 0;min-height:76px}
+.befehl code,kbd{position:relative;font:700 1.18rem/1.2 ui-monospace,Consolas,monospace;color:#ffe2ab;background:#2a1f14;border:1px solid var(--bronze);border-radius:4px;padding:6px 11px;justify-self:start;white-space:nowrap}
+.befehl code{cursor:copy;transition:border-color .15s}.befehl code:hover{border-color:var(--gold)}.befehl code.kopiert::after{content:attr(data-ok);position:absolute;left:0;top:calc(100% + 4px);font:500 .9rem "Alegreya Sans",sans-serif;color:#8fe08a}
+.befehl p{margin:0}.befehl p small{display:block;color:var(--leise);font-size:1.03rem}.befehl img{width:64px;height:64px;object-fit:contain;border-radius:4px}@media(max-width:560px){.befehl{grid-template-columns:1fr 56px}.befehl p{grid-column:1/-1;grid-row:2}}
+.ereignisse{display:grid;gap:0 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:16px}.ereignis{display:flex;gap:16px;border-top:1px solid var(--linie);padding:14px 0}.ereignis img{width:92px;height:92px;object-fit:contain;flex:none}.ereignis img[width="64"]{width:64px;height:64px;margin:4px 14px;border-radius:4px;box-shadow:0 0 0 1px var(--bronze)}.ereignis p{margin:3px 0 0}.ereignis .lohn{color:var(--gold)}
+.aenderung{border-top:1px solid var(--linie);padding:18px 0}.aenderung ul{margin:8px 0 0;padding-left:1.2em;max-width:76ch}.aenderung li{margin-bottom:5px}.aenderung li::marker{color:var(--bronze)}details.alt>summary{cursor:pointer;color:var(--gold);padding:14px 0;font-weight:500}
+/* ---------- Fenster ---------- */
+dialog{border:1px solid var(--bronze);border-radius:8px;background:var(--stein);color:inherit;padding:0;width:min(92vw,680px);box-shadow:0 30px 80px #000}dialog::backdrop{background:#04070ae6}
+dialog.gross .sockel{padding:4%}dialog.gross .text{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}dialog.gross b{font:700 1.4rem/1.1 Philosopher,serif;color:var(--gold)}dialog.gross small{display:block;color:var(--leise);font-size:1rem}dialog.gross .text span:first-child{flex:1}
+.suchfenster{margin-top:9vh;width:min(94vw,720px);max-height:80vh}.suchfenster form{display:flex;gap:8px;padding:14px;border-bottom:1px solid var(--linie);position:sticky;top:0;background:var(--stein)}.suchfenster input{max-width:none;font-size:1.2rem;background:var(--nacht)}.suchfenster .treffer{padding:14px;margin:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.suchfenster .tipp{color:var(--leise);padding:0 16px 14px;margin:0}
+.treffer{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px;margin-top:12px}.treffer:empty{display:none}.treffer a{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none;background:var(--nacht);border:1px solid var(--linie);border-radius:5px;padding:7px 12px 7px 7px;min-height:62px}.treffer a:hover,.treffer a:focus-visible{border-color:var(--gold)}.treffer img{width:46px;height:46px;object-fit:contain;flex:none}.treffer small{display:block;color:var(--leise);line-height:1.2}.treffer p{grid-column:1/-1;margin:0;color:var(--leise)}
+/* ---------- Fuß ---------- */
+.fuss{border-top:1px solid var(--bronze);color:var(--leise);padding:34px 0 44px;font-size:1.03rem;background:#080d12}.fuss p{max-width:60ch;margin:0 0 .5em}
+.fussraster{display:grid;gap:26px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.fuss .marke{margin-bottom:10px}.fuss nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;align-content:start}.fuss nav a{color:var(--schrift);text-decoration:none;padding:3px 0}.fuss nav a:hover{color:var(--gold)}
+.hoch{position:fixed;right:18px;bottom:18px;z-index:15;width:46px;height:46px;border-radius:50%;border:1px solid var(--bronze);background:#121b24f0;color:var(--gold);font:700 1.3rem/1 Philosopher,serif;cursor:pointer;box-shadow:0 10px 24px -8px #000}.hoch:hover{border-color:var(--gold)}
+main [id]{scroll-margin-top:84px}.welle,.gegner{scroll-margin-top:136px!important}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}@view-transition{navigation:none}}
+#helden>*,#waren>*{min-width:0}
+#helden .raster,.zufall{grid-template-columns:repeat(6,1fr)}
+@media(max-width:1000px){#helden .raster,.zufall{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){#helden .raster,.zufall{grid-template-columns:1fr 1fr}#helden h2,#waren h2{gap:10px}#helden h2::after,#waren h2::after{min-width:0}.zahlen a{flex-basis:30%}.filter>input[type=search]{flex-basis:100%;max-width:none}.schwer{gap:5px;flex-wrap:nowrap}.schwer .knopf{padding-inline:10px}.schwer label{margin-left:auto}}
+button.haupt-knopf,button.neben-knopf{cursor:pointer;font-family:inherit}button.haupt-knopf{border:0}button[disabled]{opacity:.6;cursor:progress}
+.zwischen{margin-top:30px;font-size:1.35rem}.zwischen+p{color:var(--leise);margin-top:4px}
+.lagerarten{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin:16px 0 26px}
+.lagerarten>div{border:1px solid var(--linie);border-top:3px solid var(--farbe,var(--bronze));border-radius:6px;background:var(--stein);padding:14px 16px}.lagerarten h4{margin:0 0 4px;font:700 1.15rem/1.3 Philosopher,serif;color:var(--farbe,var(--gold))}.lagerarten p{margin:0}
+.lagerarten .Nature{--farbe:#ecbd66}.lagerarten .Fire{--farbe:#ff8038}.lagerarten .Frost{--farbe:#86cbf3}.lagerarten .Shadow{--farbe:#c58bf0}.lagerarten .Gruen{--farbe:#7ddc6f}@media(min-width:1000px){.lagerarten.fuenf{grid-template-columns:repeat(5,1fr)}}
+@media print{.kopf,.fuss nav,.hoch,.filter,.schwer,.sprung{display:none!important}body{background:#fff;color:#000}}
+/* ---------- Bühne der Startseite ---------- */
+html{overflow-x:clip}
+.buehne{position:relative;text-align:center;padding-top:clamp(6px,2.6vw,30px);isolation:isolate}
+.buehne::before{content:"";position:absolute;left:50%;bottom:0;width:100vw;height:80%;translate:-50%;z-index:-2;pointer-events:none;background:radial-gradient(50% 60% at 50% 100%,#ff7b2e40,#a3301a1c 50%,transparent 72%),radial-gradient(28% 20% at 50% 100%,#ffb35a45,transparent 70%)}
+.buehne::after{content:"";position:absolute;left:50%;bottom:0;width:100vw;height:1px;translate:-50%;background:linear-gradient(90deg,transparent,var(--bronze) 30%,var(--gold) 50%,var(--bronze) 70%,transparent)}
+.buehne h1{font-size:clamp(2.6rem,9.5vw,5.4rem);line-height:1.02;padding-bottom:.08em;background:linear-gradient(180deg,#fff3d6 10%,#f0c36c 52%,#b9742b 96%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #000a) drop-shadow(0 0 26px #ff8a3540)}
+.buehne>p{margin:14px auto 0;font-size:clamp(1.14rem,2.4vw,1.34rem);max-width:34em;color:#d9d2c4}
+.buehne .knopfreihe{justify-content:center;margin-top:22px}
+.parade{display:flex;justify-content:center;align-items:flex-end;margin-top:clamp(6px,1.6vw,18px);min-height:clamp(180px,31vw,372px)}
+.parade a{position:relative;flex:0 1 clamp(150px,25vw,300px);margin-inline:clamp(-46px,-4.2vw,-18px);text-decoration:none;transition:transform .25s,filter .25s;filter:brightness(.8) saturate(.9);transform-origin:50% 100%}
+.parade a:nth-child(3){z-index:3;flex-basis:clamp(190px,31vw,372px);filter:none}.parade a:nth-child(2),.parade a:nth-child(4){z-index:2;filter:brightness(.92)}
+.parade img{width:100%;height:auto;filter:drop-shadow(0 18px 14px #000c)}
+.parade span{position:absolute;left:50%;bottom:4%;translate:-50%;white-space:nowrap;font:700 1rem/1 Philosopher,serif;color:var(--gold);background:#0a1016e6;border:1px solid var(--bronze);border-radius:99px;padding:6px 12px;opacity:0;transition:opacity .2s;pointer-events:none}
+.parade a:hover,.parade a:focus-visible{transform:scale(1.06);filter:none;z-index:5}.parade a:hover span,.parade a:focus-visible span{opacity:1}
+@media(hover:none){.parade a:nth-child(3) span{opacity:1}}
+@media(max-width:640px){.parade a:nth-child(1),.parade a:nth-child(5){display:none}.parade a{flex-basis:37vw;margin-inline:-7vw}.parade a:nth-child(3){flex-basis:50vw}}
+.funken{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.funken i{position:absolute;bottom:-12px;left:calc(var(--x)*1%);width:var(--g);height:var(--g);border-radius:50%;background:#ffc27a;box-shadow:0 0 8px 2px #ff7a2e;opacity:0;animation:funke var(--t) linear var(--d) infinite}
+@keyframes funke{0%{transform:none;opacity:0}12%{opacity:.85}100%{transform:translate(var(--w),-360px) scale(.3);opacity:0}}
+.funken i:nth-child(1){--x:45;--t:10.7s;--d:-3.9s;--w:-54px;--g:3px}.funken i:nth-child(2){--x:72;--t:5.6s;--d:-5.8s;--w:56px;--g:3px}.funken i:nth-child(3){--x:8;--t:5.5s;--d:-4.2s;--w:-30px;--g:3px}.funken i:nth-child(4){--x:74;--t:7.5s;--d:-8.3s;--w:-45px;--g:3px}.funken i:nth-child(5){--x:84;--t:8.8s;--d:-9.5s;--w:13px;--g:5px}.funken i:nth-child(6){--x:10;--t:10.9s;--d:-0.5s;--w:49px;--g:3px}.funken i:nth-child(7){--x:41;--t:7.5s;--d:-5.4s;--w:13px;--g:4px}.funken i:nth-child(8){--x:75;--t:9.9s;--d:-1.8s;--w:14px;--g:3px}.funken i:nth-child(9){--x:51;--t:5.6s;--d:-7.1s;--w:12px;--g:3px}.funken i:nth-child(10){--x:83;--t:6.2s;--d:-6.8s;--w:-6px;--g:4px}.funken i:nth-child(11){--x:63;--t:8.5s;--d:-4.5s;--w:-22px;--g:3px}.funken i:nth-child(12){--x:27;--t:9.2s;--d:-2.4s;--w:13px;--g:4px}.funken i:nth-child(13){--x:71;--t:8.0s;--d:-3.4s;--w:-3px;--g:4px}.funken i:nth-child(14){--x:81;--t:10.9s;--d:-1.2s;--w:-7px;--g:3px}
+.buehne+.zahlen{margin-top:0;border-top:0}
+.finder input{max-width:640px!important;min-height:56px;font-size:1.2rem}.leise{color:var(--leise)}
+/* ---------- Heldenwahl ---------- */
+.hw{margin-top:18px;border:1px solid var(--bronze);border-radius:10px;background:linear-gradient(180deg,#141e28,#0c1319);overflow:hidden;box-shadow:0 30px 60px -40px #000}
+.hw-buehne{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:8px 32px;align-items:center;padding:clamp(12px,2.5vw,26px)}
+.hw-bild{border-radius:8px;aspect-ratio:1;padding:4%;transition:background .3s}.hw-bild img{width:100%;height:100%;object-fit:contain}.hw-bild img.rein{animation:rein .35s ease-out}
+@keyframes rein{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.hw-info .auge{margin-bottom:8px}.hw-info h3{font-size:clamp(1.7rem,4.4vw,2.7rem);color:var(--gold)}.hw-klasse{color:var(--leise);margin:4px 0 16px;font-size:1.15rem}
+.hw-zauber{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;max-width:560px}
+.hw-zauber li{display:flex;align-items:center;gap:10px;line-height:1.2;min-width:0}.hw-zauber span{min-width:0;overflow-wrap:anywhere}
+.hw-zauber img{width:44px;height:44px;border-radius:6px;box-shadow:0 0 0 1px var(--bronze);flex:none}.hw-zauber small{display:block;color:var(--leise);font-size:.9rem}
+.hw-leiste{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;padding:12px clamp(12px,2.5vw,26px) 16px;border-top:1px solid var(--linie);background:#0a101699}
+.hw-leiste button{padding:0;border:2px solid transparent;border-radius:8px;background:none;cursor:pointer;aspect-ratio:1;overflow:hidden;transition:transform .12s,border-color .12s,filter .12s;filter:saturate(.8) brightness(.8)}
+.hw-leiste img{width:100%;height:100%;border-radius:5px}
+.hw-leiste button:hover{transform:scale(1.1);filter:none}.hw-leiste button[aria-selected=true]{border-color:var(--gold);filter:none;box-shadow:0 0 14px #ecbd6680}
+@media(max-width:700px){.hw-buehne{grid-template-columns:38% minmax(0,1fr);gap:6px 14px}.hw-info{display:contents}.hw-info .auge{grid-column:2;align-self:end;margin:0;font-size:.78rem}.hw-info h3{grid-column:2}.hw-klasse{grid-column:2;align-self:start;margin:0;font-size:1.02rem;line-height:1.25}.hw-bild{grid-row:1/4}.hw-zauber,.hw .knopfreihe{grid-column:1/-1}.hw-zauber{margin-top:8px;gap:8px 10px}.hw-zauber img{width:38px;height:38px}.hw .knopfreihe{margin-top:12px;gap:8px}.hw .knopfreihe>*{flex:1;justify-content:center;padding-inline:10px;min-height:46px}
+  .hw-leiste{grid-template-columns:none;grid-template-rows:repeat(2,54px);grid-auto-flow:column;grid-auto-columns:54px;overflow-x:auto;scrollbar-width:none;padding-bottom:12px}}
+/* ---------- Schienen zum Wischen ---------- */
+.schiene-rahmen{position:relative;margin-top:16px}
+.schiene{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px var(--rand) 14px;margin-inline:calc(-1*var(--rand));scrollbar-width:thin;scrollbar-color:#3a4a58 transparent;overscroll-behavior-x:contain;scroll-padding-inline:var(--rand)}
+.schiene>*{scroll-snap-align:start;flex:none}
+.sch-pfeil{position:absolute;top:50%;left:-16px;translate:0 -50%;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid var(--bronze);background:#0a1016f2;color:var(--gold);font:700 1.7rem/1 Philosopher,serif;cursor:pointer;box-shadow:0 8px 20px -6px #000}.sch-pfeil.r{left:auto;right:-16px}.sch-pfeil:hover{border-color:var(--gold)}
+@media(hover:none),(max-width:700px){.sch-pfeil{display:none}}
+.lv{position:relative;width:124px;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--schrift);background:radial-gradient(70% 46% at 50% 40%,var(--schein,#2c3e4e),transparent),var(--stein);border:1px solid var(--linie);border-radius:8px;padding:10px 8px 10px;justify-content:center;transition:transform .18s,border-color .18s}
+.lv:hover{transform:translateY(-4px);border-color:var(--gold);color:var(--schrift)}
+.lv img{width:98px;height:98px;object-fit:contain;margin-top:16px;filter:drop-shadow(0 6px 5px #000a)}
+.lv-nr{position:absolute;left:9px;top:7px;font:700 1.3rem/1 Philosopher,serif;color:var(--gold);text-shadow:0 2px 4px #000}
+.lv b{font:700 .98rem/1.15 Philosopher,serif;min-height:2.3em;display:grid;place-items:center;margin-top:4px}
+.lv small{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;min-height:21px;margin-top:auto;padding-top:5px}
+.lv i{font:700 .72rem/1 "Alegreya Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px 3px;border-radius:99px;background:#ffffff14;color:var(--leise)}
+.lv .m-luft{color:#9fd8ff;background:#86cbf322}.lv .m-boss{color:#ffd0a0;background:#ff803838}.lv .m-mini{color:#f3cb7d}.lv .m-mond{color:#ff9a9a;background:#c0392b38}.lv .m-sturm{color:#cfb2ff;background:#8e5bd638}.lv .m-fluch{color:#b6e3a0;background:#4c9a2a38}
+.lv.luft{--schein:#27506b}.lv.boss{width:176px;--schein:#7a2e18;border-color:var(--bronze)}.lv.boss img{width:124px;height:124px}.lv.boss .lv-nr{font-size:1.7rem}
+.bosse{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.bosskarte{display:grid;justify-items:center;text-align:center;text-decoration:none;padding:10px 14px 20px;border:1px solid var(--bronze);border-radius:10px;background:radial-gradient(80% 60% at 50% 42%,#8a2f1666,transparent),linear-gradient(#1c1310,#0d141b);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.bosskarte img{width:100%;max-width:330px;height:auto;filter:drop-shadow(0 14px 12px #000b);transition:transform .3s}
+.bosskarte:hover{transform:translateY(-4px);box-shadow:0 24px 44px -24px #ff6a2a99}.bosskarte:hover img{transform:scale(1.05)}
+.bosskarte b{font:700 clamp(1.25rem,2.6vw,1.8rem)/1.1 Philosopher,serif;color:var(--gold)}.bosskarte .auge{margin:6px 0 5px}
+@media(max-width:620px){.bosse{grid-template-columns:1fr;gap:10px}.bosskarte{grid-template-columns:40% minmax(0,1fr);justify-items:start;text-align:left;column-gap:14px;padding:6px 14px;background:radial-gradient(60% 90% at 20% 50%,#8a2f1666,transparent),linear-gradient(#1c1310,#0d141b)}.bosskarte img{grid-row:1/3}.bosskarte .auge{align-self:end}.bosskarte b{align-self:start}}
+.tore.sechs{grid-template-columns:repeat(6,1fr)}.tore.sechs .tor{padding:12px;aspect-ratio:auto;justify-content:flex-start}.tore.sechs .tor img{position:static;width:100%;height:auto;margin-bottom:4px}.tore.sechs .tor b{font-size:1.2rem}.tore.sechs .tor span{font-size:.98rem}
+@media(max-width:1100px){.tore.sechs{grid-template-columns:repeat(3,1fr)}}@media(max-width:620px){.tore.sechs{grid-template-columns:1fr 1fr}.tore.drei{grid-template-columns:1fr 1fr 1fr;gap:8px}.tore.drei .tor{padding:8px}.tore.drei .tor b{font-size:1.02rem;overflow-wrap:anywhere}.tore.drei .tor span{display:none}}
+.tor.Arcane{--schein:#5b3f8a}
+.schatz{width:150px;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--schrift);padding:16px 10px 12px;border:1px solid var(--linie);border-radius:8px;background:radial-gradient(70% 50% at 50% 32%,var(--glanz,#3a2d55),transparent),var(--stein);transition:transform .18s,border-color .18s}
+.schatz.LEGENDARY{--glanz:#75521a;border-color:#8a6a2a}.schatz.EPIC{--glanz:#55307a}
+.schatz img{width:92px;height:92px;border-radius:10px;box-shadow:0 0 0 1px var(--bronze),0 10px 20px -8px #000}
+.schatz b{font:700 1.02rem/1.15 Philosopher,serif;margin-top:10px;min-height:2.3em;display:grid;place-items:center}.schatz small{color:var(--gold);font-size:1rem}
+.schatz:hover{transform:translateY(-4px);border-color:var(--gold);color:var(--schrift)}
+.wegweiser{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin-top:18px}
+.wegweiser a{display:flex;gap:14px;align-items:center;padding:14px 16px;text-decoration:none;color:var(--leise);background:var(--stein);border:1px solid var(--linie);border-radius:8px;line-height:1.35;transition:border-color .18s,transform .18s}
+.wegweiser a:hover{border-color:var(--gold);transform:translateY(-2px);color:var(--leise)}
+.wegweiser img{width:56px;height:56px;border-radius:8px;flex:none;box-shadow:0 0 0 1px var(--bronze)}.wegweiser b{display:block;font:700 1.2rem/1.2 Philosopher,serif;color:var(--gold)}
+/* ---------- Ereignisse ---------- */
+.evs{--ton:var(--gold)}.evs.ev-lohn{--ton:#84d66e}.evs.ev-gefahr{--ton:#ff7a66}.evs.ev-stadt{--ton:#86cbf3}.evs.ev-welle{--ton:#c9a2ff}
+.ev-kopf{display:flex;gap:16px;align-items:center;padding:14px 16px;border:1px solid var(--linie);border-left:4px solid var(--ton);border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--ton) 13%,var(--stein)),var(--stein) 62%)}
+.ev-kopf img{width:72px;height:72px;border-radius:10px;box-shadow:0 0 0 1px var(--bronze);flex:none}.ev-kopf h2{color:var(--ton);font-size:clamp(1.4rem,3.4vw,2rem)}.ev-kopf p{margin:4px 0 0;color:var(--leise);line-height:1.35}
+.ev-kopf+p{margin-top:16px}
+.ev-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:12px;margin-top:14px}
+.ev{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:12px 14px;background:var(--stein);border:1px solid var(--linie);border-radius:8px;scroll-margin-top:90px;transition:border-color .18s,transform .18s}
+.ev:hover{border-color:var(--ton);transform:translateY(-2px)}.ev:target{border-color:var(--gold);box-shadow:0 0 0 2px #ecbd6655}
+.ev-bild{display:grid;place-items:center;width:96px;height:96px}
+.ev-bild>img{width:80px;height:80px;border-radius:50%;box-shadow:0 0 0 3px var(--stein),0 0 0 4px var(--ton),0 8px 18px -6px #000}
+.ev-bild.figur-frei img{width:96px;height:96px;object-fit:contain;border-radius:0;box-shadow:none;filter:drop-shadow(0 8px 6px #000a)}
+.ev h3{display:inline;margin-right:8px}.ev p{margin:4px 0 0;line-height:1.35;color:var(--leise)}.ev p.lohn{color:var(--gold);font-weight:500}
+.ev-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}.ev-nav .knopf{text-decoration:none;min-height:42px}
+.ev-nav .knopf small{opacity:.7;margin-left:4px}.ev-nav .ev-lohn{border-color:#84d66e80}.ev-nav .ev-gefahr{border-color:#ff7a6680}.ev-nav .ev-stadt{border-color:#86cbf380}.ev-nav .ev-welle{border-color:#c9a2ff80}
+@media(max-width:480px){.ev{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:10px 12px}.ev-bild{width:76px;height:76px}.ev-bild>img{width:64px;height:64px}.ev-bild.figur-frei img{width:76px;height:76px}.ev-kopf img{width:56px;height:56px}}
+/* ---------- Feinschliff überall ---------- */
+button.neben-knopf{background:none}
+.marke svg{width:34px;height:34px;flex:none;filter:drop-shadow(0 0 6px #ff803866)}
+main>section>h2::before,.block>h2::before{content:"";flex:none;width:10px;height:10px;rotate:45deg;background:linear-gradient(135deg,#ffc27a,var(--glut));box-shadow:0 0 12px #ff8038aa}
+.titel h1{background:linear-gradient(180deg,#fff3d6 10%,#f0c36c 60%,#c58a3c);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.haupt-knopf{position:relative;overflow:hidden}.haupt-knopf::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(100deg,transparent,#fff7,transparent);transform:skewX(-20deg);transition:left .5s}.haupt-knopf:hover::after{left:130%}
+.js main>section,.js main>.block{opacity:0;transform:translateY(22px);transition:opacity .6s ease-out,transform .6s ease-out}.js main>section.da,.js main>.block.da{opacity:1;transform:none}
+
+.stufe-bild{position:relative;display:inline-block;flex:none}.stufe-bild::after{content:attr(data-s);position:absolute;right:-4px;bottom:-4px;min-width:20px;padding:2px 4px;border-radius:5px;background:#0a1016;border:1px solid var(--gold);color:var(--gold);font:700 .78rem/1 Philosopher,serif;text-align:center}
+@media(prefers-reduced-motion:reduce){.funken{display:none}.js main>section,.js main>.block{opacity:1;transform:none;transition:none}.hw-bild img.rein{animation:none}*{scroll-behavior:auto!important}}
+.buehne>.auge{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px}.buehne>.auge span+span{color:var(--glut)}
+.aenderung h4{margin:16px 0 0;font:500 1.02rem/1.3 "Alegreya Sans",sans-serif;color:var(--gold)}.alt-stand s{color:var(--leise);text-decoration-color:#a7b1b880}.alt-stand small{color:var(--glut)}
+.minizauber{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--linie);display:grid;gap:3px}.minizauber b{color:var(--gold);margin-right:4px}
+/* Bewegte Modelle (lebendig.js) */
+canvas.lebendig{position:absolute;pointer-events:none;max-width:none}img.lebt{opacity:0}.drehbar{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.drehbar img{-webkit-user-drag:none}
+.hat-film{position:relative;cursor:pointer;overflow:hidden}.abspielen{position:absolute;right:6px;bottom:6px;width:32px;height:32px;padding:0;border:1px solid var(--bronze);border-radius:50%;background:#0a1016d9;cursor:pointer;opacity:.8;transition:opacity .2s,transform .2s;z-index:2}
+.abspielen::before{content:"";position:absolute;left:12px;top:9px;border:6px solid transparent;border-left:9px solid var(--gold);border-right:0}.hat-film:hover .abspielen,.abspielen:focus-visible{opacity:1;transform:scale(1.08)}
+.folgen{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:42px}.folgen .knopf{padding:7px 12px;font-size:1rem}dialog.gross .folgen{padding:10px 14px 0}.held-bild{align-self:start;display:grid;gap:12px}.held-bild>.sockel{border:1px solid var(--bronze);border-radius:6px;box-shadow:inset 0 0 80px #0006;position:relative;overflow:hidden}.held-bild .wappen{position:absolute;left:14px;top:14px;width:54px;height:54px;opacity:.9;padding:0}
+dialog.gross .sockel{position:relative;overflow:hidden}.laedt::after{content:"";position:absolute;left:50%;bottom:12px;width:22px;height:22px;margin-left:-11px;border:2px solid var(--bronze);border-top-color:transparent;border-radius:50%;animation:rundum 1s linear infinite}@keyframes rundum{to{rotate:1turn}}
+.parade span{z-index:2}
+
+/* Sprachwahl mit Flaggen */
+.sprachwahl{position:relative;flex:none}.sprachwahl summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;min-height:42px;padding:0 10px;border:1px solid var(--linie);border-radius:4px;color:var(--schrift);font-weight:500}.sprachwahl summary::-webkit-details-marker{display:none}
+.sprachwahl summary:hover,.sprachwahl[open] summary{border-color:var(--gold)}.sprachwahl summary::after{content:"";width:7px;height:7px;border:solid var(--leise);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.sprachwahl img{width:27px;height:18px;border-radius:2px;box-shadow:0 0 0 1px #ffffff2e;display:block;flex:none}
+.sprachwahl>div{position:absolute;right:0;top:calc(100% + 9px);z-index:30;background:var(--stein);border:1px solid var(--bronze);border-radius:6px;padding:6px;min-width:190px;box-shadow:0 24px 40px -12px #000;display:grid}
+.sprachwahl a{display:flex;align-items:center;gap:11px;padding:0 11px;min-height:44px;border-radius:4px;color:var(--schrift);text-decoration:none;font-weight:500}.sprachwahl a:hover{background:var(--stein2);color:#fff}.sprachwahl a[aria-current]{color:var(--gold)}
+@media(max-width:480px){.sprachwahl summary{padding:0 8px}.sprachwahl summary::after{display:none}}
+@media print{.sprachwahl{display:none}}
+:lang(zh) body,:lang(zh) button,:lang(zh) input,:lang(zh) select,:lang(ko) body,:lang(ko) button,:lang(ko) input{font-family:"Alegreya Sans","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}:lang(ko) body{font-family:"Alegreya Sans","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+/* ---------- Sounds ---------- */
+.ton{appearance:none;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--bronze);background:var(--stein2);cursor:pointer;display:grid;place-items:center;padding:0;transition:border-color .15s,background .15s}.ton::before{content:"";border:solid transparent;border-width:8px 0 8px 13px;border-left-color:var(--gold);margin-left:4px}.ton:hover{border-color:var(--gold);background:#3a2a19}
+.ton.an{background:var(--gold);border-color:var(--gold);animation:tonpuls 1s ease-in-out infinite}.ton.an::before{border:0;width:13px;height:13px;background:#1a1206;margin:0}.ton.fehler{border-color:#ff7a66;opacity:.6}@keyframes tonpuls{50%{box-shadow:0 0 0 6px #ecbd6633}}@media(prefers-reduced-motion:reduce){.ton.an{animation:none}}
+.zauber{position:relative}.zauber>.ton{position:absolute;right:12px;top:12px}.zauber:has(>.ton)>h3{padding-right:52px}
+.laut{display:flex;align-items:center;gap:14px;margin:0 0 28px}.laut input{width:min(260px,50vw);height:44px;accent-color:var(--gold)}
+.tonraster{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}.tongruppe{background:var(--stein);border:1px solid var(--linie);border-radius:6px;padding:14px 16px 8px}.tongruppe h3{margin:0 0 6px}.tongruppe h3 small{font:500 .95rem/1 "Alegreya Sans",sans-serif;color:var(--leise)}
+.tonliste{list-style:none;margin:0;padding:0}.tonliste li{display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--linie)}.tonliste li>span{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.2}.tonliste b{font-weight:500}.tonliste img{border-radius:5px;box-shadow:0 0 0 1px var(--bronze)}.tonliste.breit{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.musikliste{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}.musikliste li{background:var(--stein);border:1px solid var(--linie);border-radius:6px;padding:14px 16px;display:grid;gap:10px}.musikliste audio{width:100%}
+.tonliste small{display:block;margin-top:3px;font-size:.95rem;color:var(--leise)}#heldenzauber>p{color:var(--leise);max-width:60ch}
+
+.vonoben{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.vonoben img{width:100%;height:auto;border-radius:10px;border:1px solid rgba(214,170,90,.35)}
+@media(max-width:720px){.vonoben{grid-template-columns:1fr}}
